@@ -1,0 +1,24 @@
+mcp_servers:
+  finance:
+    args:
+    - investor-agent==1.6.2
+    command: uvx
+    transport: stdio
+  weather:
+    args:
+    - run
+    - -i
+    - --rm
+    - -e
+    - ENABLED_TOOLS=all
+    - mcp/weather
+    command: docker
+    transport: stdio
+model:
+  api_key: $OPENROUTER_API_KEY
+  name: moonshotai/kimi-k2.5
+  temperature: 0.5
+  url: https://openrouter.ai/api/v1
+system_prompt: You are a helpful assistant
+tool_prompt_hints:
+  finance: My watch list includes COST, WMT, KR, TGT, MCD.
